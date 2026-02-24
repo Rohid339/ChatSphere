@@ -1,7 +1,7 @@
 import {StreamChat} from "stream-chat";
 import "dotenv/config";
 
-const apikey = process.env.CHAT_API_KEY
+const apikey = process.env.CHAT_API_KEY;
 const apiSecret = process.env.CHAT_API_SECRET;
 
 if(!apikey || !apiSecret){
@@ -12,7 +12,8 @@ const streamClient = StreamChat.getInstance(apikey,apiSecret);
 
 export const  upsertStreamUser = async (userData)=>{
     try{
-
+        await streamClient.upsertUsers([userData]);
+        return userData;
     }
     catch(error){
         console.error("Error upserting stream user",user);
