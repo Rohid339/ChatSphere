@@ -1,14 +1,14 @@
 import {StreamChat} from "stream-chat";
 import "dotenv/config";
 
-const apikey = process.env.CHAT_API_KEY;
+const apiKey = process.env.CHAT_API_KEY;
 const apiSecret = process.env.CHAT_API_SECRET;
 
-if(!apikey || !apiSecret){
+if(!apiKey || !apiSecret){
     console.error("Stream API key or secret key is missing");
 }
 
-const streamClient = StreamChat.getInstance(apikey,apiSecret);
+const streamClient = StreamChat.getInstance(apiKey,apiSecret);
 
 export const  upsertStreamUser = async (userData)=>{
     try{
@@ -16,13 +16,14 @@ export const  upsertStreamUser = async (userData)=>{
         return userData;
     }
     catch(error){
-        console.error("Error upserting stream user",user);
+        console.error("Error upserting stream user",error);
     }
 };
 
 export const generateStreamToken = (userId)=>{
     try{
-
+        const userIdStr = userId.toString();
+        return streamClient.createToken(userIdStr)
     }
     catch(error){
         console.error('Error generating stream token',error);
